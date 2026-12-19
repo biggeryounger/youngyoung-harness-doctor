@@ -17,6 +17,8 @@
 
 Skill 配置中的 `oracle.repeats` 控制固定任务和 oracle 环境预检的重复次数，默认 5 次，可按项目修改。
 
+首版交付必须在 OpenCode 和 Codex 上分别跑通真实端到端测评；具体门槛见验收标准。
+
 ## 开发入口
 
 运行 `./init.sh` 检查仓库基本结构，阅读 `AGENTS.md`、`feature_list.json` 和 `progress.md` 后开始实现。当前验证只覆盖文档及仓库结构；代码落地后应替换为真实测试。
