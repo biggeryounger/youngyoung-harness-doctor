@@ -5,3 +5,5 @@
 `baseline_ref` is the parent of the first implementation commit selected for each task. `reference_completion` and `source_evidence` are curator-only metadata and must never be mounted in the evaluated agent workspace. Acceptance criteria come from the project ledger; they are not yet executable hidden verifiers. The source repository was read only.
 
 This set is for historical replay only. Do not run these completed requests against current `e2_pv_kit` HEAD as new development tasks. A separate current-code task set requires a frozen snapshot and proof that each request is unmet before agent execution.
+
+First E2E target: `e2pv-120` from `c3b03b2c4d4f92cd9995eddaa00c01a8827a9c7b`. Its public prompt was stripped of the root cause and repair recipe. The full taskset file includes curator-only metadata and must not be copied wholesale into the agent workspace.

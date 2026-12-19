@@ -359,7 +359,7 @@
       "status": "draft",
       "baseline_ref": "c3b03b2c4d4f92cd9995eddaa00c01a8827a9c7b",
       "reference_completion": "9f59a03a9e31f571d57366f530b5f12526e23b2f",
-      "prompt": "用户报告（2026-12-17）：内网部署（http://IP:8766，非安全上下文）点击 Case diff List 的 Copy 按钮没有任何弹窗。根因为 navigator.clipboard 仅存在于安全上下文（HTTPS 或 localhost），主页面处理分支裸调用 navigator.clipboard.writeText 在同步阶段抛 TypeError，.catch 未挂载，成功与失败提示都不会出现。修复为与内嵌文档 copyCasePath 一致的防御写法：优先异步剪贴板，缺失/失败回退临时 textarea + document.execCommand(\"copy\")，无论结果如何都弹出确认浮窗。",
+      "prompt": "内网普通 HTTP 页面中，用户点击 Case diff List 的 Copy 按钮后没有任何可见反馈。请修复复制交互：无论复制成功或失败，都让用户得到明确反馈；保持安全上下文中的现有行为。",
       "acceptance_criteria": [
         "非安全上下文（无 navigator.clipboard 的普通 HTTP 源）点击 Case diff List 的 Copy 按钮：回退 execCommand 复制成功弹 Copied absolute path，全部复制途径失败弹 Clipboard unavailable + 完整路径，点击永不静默失败。",
         "复制按钮点击不再产生未捕获脚本错误；安全上下文（HTTPS/localhost）行为不变。",
@@ -384,7 +384,13 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "public_acceptance": [
+        "在普通 HTTP 页面点击 Copy 后始终出现明确的成功或失败反馈。",
+        "复制失败时用户仍能看到完整路径。",
+        "安全上下文中的现有复制行为保持正常，点击不产生未捕获脚本错误。"
+      ],
+      "curator_note": "Root-cause analysis, reference completion commit, and hidden verifier stay outside the evaluated agent workspace."
     },
     {
       "id": "e2pv-121",
@@ -630,5 +636,7 @@
         "confirm verifier behavior and data fixtures"
       ]
     }
-  ]
+  ],
+  "first_e2e_task": "e2pv-120",
+  "first_e2e_baseline_ref": "c3b03b2c4d4f92cd9995eddaa00c01a8827a9c7b"
 }
