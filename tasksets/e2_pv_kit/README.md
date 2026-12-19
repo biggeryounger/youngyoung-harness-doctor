@@ -9,3 +9,5 @@ This set is for historical replay only. Do not run these completed requests agai
 First E2E target: `e2pv-120` from `c3b03b2c4d4f92cd9995eddaa00c01a8827a9c7b`. Its public prompt was stripped of the root cause and repair recipe. The full taskset file includes curator-only metadata and must not be copied wholesale into the agent workspace.
 
 Acceptance is intended to be deterministic. For every task, freeze a verifier that fails the historical baseline and passes the completed reference version, then run that same verifier on the agent result. Compare behavior, not patch identity; never use an LLM judge for task completion. The verifier and reference code are curator-only.
+
+Each task now has a relative `verification_script` path under `verifiers/<task-id>/verify.sh`. These are fail-closed placeholders (`exit 2`) until deterministic checks are implemented and calibrated against the baseline and completed reference. `verification_status` must change only after that calibration.

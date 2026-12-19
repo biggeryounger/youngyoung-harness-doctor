@@ -45,7 +45,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-098/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-100",
@@ -89,7 +91,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-100/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-101",
@@ -141,7 +145,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-101/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-103",
@@ -189,7 +195,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-103/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-105",
@@ -228,7 +236,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-105/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-107",
@@ -266,7 +276,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-107/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-109",
@@ -313,7 +325,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-109/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-119",
@@ -349,7 +363,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-119/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-120",
@@ -390,7 +406,9 @@
         "复制失败时用户仍能看到完整路径。",
         "安全上下文中的现有复制行为保持正常，点击不产生未捕获脚本错误。"
       ],
-      "curator_note": "Root-cause analysis, reference completion commit, and hidden verifier stay outside the evaluated agent workspace."
+      "curator_note": "Root-cause analysis, reference completion commit, and hidden verifier stay outside the evaluated agent workspace.",
+      "verification_script": "verifiers/e2pv-120/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-121",
@@ -431,7 +449,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-121/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-122",
@@ -472,7 +492,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-122/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-123",
@@ -511,7 +533,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-123/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-124",
@@ -549,7 +573,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-124/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-125",
@@ -594,7 +620,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-125/verify.sh",
+      "verification_status": "pending-implementation"
     },
     {
       "id": "e2pv-126",
@@ -634,7 +662,9 @@
       "review_required": [
         "confirm historical replay baseline",
         "confirm verifier behavior and data fixtures"
-      ]
+      ],
+      "verification_script": "verifiers/e2pv-126/verify.sh",
+      "verification_status": "pending-implementation"
     }
   ],
   "first_e2e_task": "e2pv-120",
