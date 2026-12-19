@@ -8,6 +8,7 @@ Repository initialized from the task-consumption-health architecture proposal. N
 
 - Added architecture document and project overview.
 - Established agent instructions, feature state, verification entry point, and session handoff.
+- Defined first-release acceptance criteria in `docs/ACCEPTANCE.md`.
 
 ## Active feature
 

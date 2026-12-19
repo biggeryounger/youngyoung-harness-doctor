@@ -10,7 +10,7 @@
 ## Startup Workflow
 
 1. Confirm repository root with `pwd`.
-2. Read `README.md`, architecture document, `feature_list.json`, and `progress.md`.
+2. Read `README.md`, `docs/ACCEPTANCE.md`, architecture document, `feature_list.json`, and `progress.md`.
 3. Run `./init.sh` and review recent commits.
 4. Pick exactly one unfinished feature and record it as active.
 

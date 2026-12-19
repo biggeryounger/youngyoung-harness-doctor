@@ -13,6 +13,8 @@
 - 采集 agent 内对话轮次、模型调用、token、费用、耗时、工具调用、重试与回滚。
 - 构建、测试、lint 是任务质量与环境证据，不是消耗健康分的主要维度。
 
+开发验收门槛见 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)。
+
 ## 开发入口
 
 运行 `./init.sh` 检查仓库基本结构，阅读 `AGENTS.md`、`feature_list.json` 和 `progress.md` 后开始实现。当前验证只覆盖文档及仓库结构；代码落地后应替换为真实测试。
