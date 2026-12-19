@@ -1,0 +1,634 @@
+{
+  "schema_version": "0.1-draft",
+  "project_id": "e2_pv_kit",
+  "project_repo": "https://github.com/biggeryounger/e2_pv_kit",
+  "mode": "historical-replay-draft",
+  "task_count": 15,
+  "notes": [
+    "Candidate tasks derived from the feature ledger and git history; no verifier has been frozen.",
+    "The source worktree has user changes and was read only.",
+    "Do not expose reference_completion or hidden verifier assets to the evaluated agent.",
+    "Some tasks require MySQL, Firefox 68, or live dashboard fixtures; mark unavailable until their environment is reproduced."
+  ],
+  "tasks": [
+    {
+      "id": "e2pv-098",
+      "source_feature": "feat-098",
+      "title": "QoR 在线看板兼容 Firefox 68.9 ESR",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "e40b55b24ae26c17c72bbedbb7d25381e88dc19b",
+      "reference_completion": "813160ba493813e0c72ae7b7899e3ec6b6b98388",
+      "prompt": "在 CentOS Linux 的 Firefox 68.9 ESR 中可使用在线 Dashboard 的总览、详情、登录注册与配置管理。",
+      "acceptance_criteria": [
+        "在线页面及详情脚本不使用 Firefox 68 无法解析的语法或缺失的标准 API，加载时无脚本错误。",
+        "登录、注册、管理员初始化及 Session 详情对话框在 Firefox 68 可打开、关闭、键盘操作和提交，保持已确认的布局与反馈。",
+        "真实 Firefox 68.9 ESR 浏览器端到端覆盖总览、详情、登录注册和配置管理的主要用户流程；桌面与窄屏布局可复查。",
+        "Chrome 现有测试和完整 ./init.sh 门禁通过，Firefox 兼容证据、README 与设计差异记录完整。"
+      ],
+      "verification_candidates": [
+        "tests/README.md",
+        "tests/e2e/feature_coverage.json",
+        "tests/e2e/test_qor_firefox68.py",
+        "tests/static/test_qor_design_parity.py",
+        "tests/static/test_qor_javascript.py",
+        "tests/unit/qor_dashboard_diff.cjs"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-098",
+        "implementation_commits": [],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-100",
+      "source_feature": "feat-100",
+      "title": "Regression 配置管理、类型筛选与共享指标配置（MySQL v6）",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "3ebaea894e7a1b2d2ead8de1eb5f7c9da73f06d5",
+      "reference_completion": "81bcd529f6dc24048240f972bea620182e321f7f",
+      "prompt": "按已定稿设计（doc/qor_dashborad/dashboard-design-2026-12-13.md 及其静态验收页）实现 Regression 配置 CRUD/启停/独立扫描/默认 Ref、首页 Regression 类型下拉、Dashboard Diff Metrics 统一配置（驱动 Diff Stats/Case diff List/Diff Map/Session 趋势）与 MySQL v6。",
+      "acceptance_criteria": [
+        "MySQL v6：runs 增加 category，run_cases 增加 tags_json；提供新库直建与 v2/v3/v4/v5 → v6 迁移；init_db.py::main 成功输出 v6（已批准）；重复导入同 Session 回填 category（若带分类）与 groups/hosts/tags。",
+        "Regression 配置：watch-roots.json 新结构（roots 数组：name/path/default_ref/interval/enabled，兼容旧 root 格式）；管理员界面支持增删改查与启用/禁用；校验命名唯一、父级目录绝对路径且不重复、间隔 5–86400；禁用暂停扫描并从类型下拉隐藏。",
+        "自动导入按各配置独立间隔调度，runs 记录 category；default_ref 目录（含父目录外）由轮询导入并绑定同类型；导入/上传可带分类。",
+        "首页与详情页报告配置增加 Regression type 下拉；切换类型过滤 Session 并自动套用该类型默认 Ref；/api/runs 返回 defaults.by_category；Session List/History 增加 Regression type 列，Session List/History 增加 Status 列（session result → FINISH/ERROR）。",
+        "Dashboard Diff Metrics：统一配置（metrics + directions）持久化并经 GET /api/dashboard-metrics（公开只读）与 PUT（管理员）读写；一份列表同时驱动 Diff Stats 行、Case diff List 列、Diff Map 行与 Session List 趋势图（Pass rate 常驻 + 每指标一张）；每指标 ▲/▼ 方向决定全站差值配色；JSON 导入校验与既有设计一致。",
+        "首页按定稿：Case diff List 列 Case|State|Host|<配置指标列>（无 Duration），Case/State/Host 横向 sticky；Diff Stats/Diff Map 表头 Metric；绝对/相对滑钮文字在滑钮内并与 Case diff List 共享。",
+        "新增/修改函数正常、边界与错误路径有函数测试；用户功能有真实浏览器 E2E 映射；完整 ./init.sh 门禁通过；文档与设计记录同步。"
+      ],
+      "verification_candidates": [
+        "tests/e2e/test_qor_flask_service.py",
+        "tests/e2e/test_qor_mysql_service.py",
+        "tests/static/test_qor_design_parity.py",
+        "tests/unit/qor_dashboard_diff.cjs",
+        "tests/unit/qor_live_frontend.cjs",
+        "tests/unit/test_qor_deploy.py",
+        "tests/unit/test_qor_mysql.py"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-100",
+        "implementation_commits": [
+          "f8cac71 test(qor): cover default_ref scanning and close out feat-100 (complete)",
+          "c42d5d5 feat(qor): regression config UI, shared metrics panel and type dropdown (feat-100)",
+          "81bcd52 feat(qor): regression configs, shared diff metrics and v6 schema (WIP feat-100)"
+        ],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-101",
+      "source_feature": "feat-101",
+      "title": "QoR 详情全量 custom_state 指标、真实 group 分表与 Group/Tag 筛选",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "f8cac7160a98f6ac67ae95e8336f5287be647478",
+      "reference_completion": "aa06ed1cde07014ad3130aa9b81f63815e766820",
+      "prompt": "按已定稿设计实现详情页：/api/detail 全量真实指标矩阵（含 flow_total 行）、按真实 group 分表、飞书式三段筛选（含 Group/Tag 多选与数值操作符）、Case|State|Host 横纵 sticky、run_cases.tags_json 经 /api/case-metadata 下发、首页 Case diff List 的 State 数据贯通。",
+      "acceptance_criteria": [
+        "后端全量真实详情接口返回所选 Test/Ref 对的全部 custom_state 指标（stage 列 + flow_total 行）、真实 group 分组、每 case 的 groups/tags/hosts；替换 officialDocument 的 demoReport 假数据生成器。",
+        "详情筛选为飞书式三段（字段/操作符/目标值），操作符按字段类型给出（choice/text/number 各自集合，含 is empty/is not empty），数值条件对全部指标×stage 与 flow_total 求值；AND/OR 关系生效。",
+        "趋势点击按需经 /api/trend 加载真实跨 Session 历史；详情导出 CSV 覆盖全部真实指标。",
+        "矩阵无分页器；Case/State/Host 横纵 sticky（内容贴表头下方）；每格 test/ref/diff/rel diff 四行，diff 配色按指标方向。",
+        "真实 Chrome 与 CentOS Firefox 68.9 ESR 端到端通过（基于真实 35 Case 85 指标样本核对），截图可复查；完整 ./init.sh 门禁通过；文档同步。"
+      ],
+      "verification_candidates": [
+        "tests/README.md",
+        "tests/e2e/feature_coverage.json",
+        "tests/e2e/qor_mysql_browser.cjs",
+        "tests/e2e/qor_mysql_real_browser.cjs",
+        "tests/e2e/qor_session_browser.cjs",
+        "tests/e2e/qor_watch_browser.cjs",
+        "tests/static/test_qor_design_parity.py",
+        "tests/unit/test_qor_mysql.py"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-101",
+        "implementation_commits": [
+          "3d7164d Close feat-101 Firefox 68.9 ESR re-verification",
+          "f6f9838 qor(dashboard): QoR metric filter as a multi-select in the Filters panel (feat-101)",
+          "14666a6 Revert \"qor(dashboard): row-level metric filter in the QoR Detail report config (feat-101)\"",
+          "afcdfc0 Revert \"qor(dashboard): metric filter becomes a multi-select dropdown (feat-101)\"",
+          "2725175 qor(dashboard): metric filter becomes a multi-select dropdown (feat-101)",
+          "3147ce8 qor(dashboard): row-level metric filter in the QoR Detail report config (feat-101)",
+          "79cd7b7 qor(dashboard): clipboard copy confirmation pops up as a toast (feat-101)",
+          "8ef94a1 qor(dashboard): timestamps on every displayed comment (feat-101)",
+          "cdf416e qor(dashboard): case comment dialog and table header backgrounds (feat-101)",
+          "6182dd1 qor(dashboard): independent case-list switch, no empty placeholder, close button (feat-101)",
+          "5e1a328 qor(dashboard): session comments header + migrate case comments to Case diff List (feat-101)",
+          "923d3fe qor(dashboard): show session comments inline in the Session List (feat-101)"
+        ],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-103",
+      "source_feature": "feat-103",
+      "title": "Dashboard Diff Metrics 增加 Stages 关键字配置与首页 Stage 过滤",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "fac3a18514d0b84b8bb41955d4011cf9125a8378",
+      "reference_completion": "e80cb4589ae7a9348710c210fbaa2487fea5c571",
+      "prompt": "Metrics 配置成为共享指标全集；配置页新增 Stages 逗号分隔关键字，每个关键字成为首页 Stage 下拉选项并关联以其开头的 JSON 键（按数据 stage 归属、最长关键字匹配）；未命中关键字的键（cpu/elapse 等）在所有 stage 显示；未配置任何 stage 时四个 Stage 下拉置灰 disabled；Session List 新增 Stage 下拉控制趋势图指标。静态设计页 dashboard-stage-config-2026-12-14.html 为验收基线。",
+      "acceptance_criteria": [
+        "配置页 Dashboard Diff Metrics 面板新增 Stages 输入与 Default stage 下拉（逗号分隔关键字 + 默认 stage，与 Save metrics 一起保存，Import JSON 接受 stages 与 defaultStage）；Metrics 下拉候选为数据全量键（GET /api/metric-keys）并标注归属 tag（stage 或 always）；下拉菜单宽度随内容自适应（min 560px，max min(880px,90vw)），长 raw key 不被截断。",
+        "首页 Diff Stats / Case diff List / Diff Map / Session List 各有 Stage 下拉（默认 = 配置的 default stage，未配置时最后一项；选项文案无 (Final) 标记；保存改变默认 stage 时四个下拉同步切换），行、列、趋势图按 keyStage/metricsForStage 过滤；未命中关键字的键全显示。",
+        "stages 为空时四个 Stage 下拉统一 disabled、占位 No stages configured、Default stage 下拉同时置灰，全部指标显示；stages 字段缺省时兼容现有六项默认；defaultStage 必须是 stages 之一，flow_total 保留字与非法字符被校验拒绝。",
+        "真实浏览器 E2E 覆盖配置→切换→置灰→默认 stage→持久化链路；单测覆盖配置校验/API/过滤函数；完整 ./init.sh 通过；feature_coverage.json 登记用户功能映射。"
+      ],
+      "verification_candidates": [
+        "tests/contracts/qor_mysql_execution.json",
+        "tests/e2e/feature_coverage.json",
+        "tests/e2e/qor_mysql_browser.cjs",
+        "tests/e2e/test_qor_flask_service.py",
+        "tests/static/test_qor_design_parity.py",
+        "tests/unit/qor_live_frontend.cjs",
+        "tests/unit/test_qor_deploy.py",
+        "tests/unit/test_qor_mysql.py"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-103",
+        "implementation_commits": [
+          "264420b qor(dashboard): mark the configured default Ref in the Overview Ref dropdown (feat-108)",
+          "2437e61 qor(dashboard): feat-101 UI follow-up — paging, path copy, inspector, session list (feat-101)",
+          "2f25c36 qor(dashboard): hide a stage's metrics once its keyword is removed (feat-103)",
+          "1b2a939 qor(dashboard): fix stage deletion blocked by menu overlay and default conflict (feat-103)",
+          "e80cb45 qor(dashboard): implement stage keyword configuration end to end (feat-103)",
+          "ecd4d25 qor(dashboard): align the panel Stage switch and drop detail All types (feat-103)",
+          "c2f490e qor(dashboard): amend the frozen stage-keyword design per user review (feat-103)",
+          "9eb677c qor(dashboard): browser e2e for the frozen stage-keyword design page (feat-103)",
+          "64f2746 qor(dashboard): freeze stage-keyword configuration design (feat-103 round)"
+        ],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-105",
+      "source_feature": "feat-105",
+      "title": "Store QoR Dashboard accounts in MySQL",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "711a3fccd8bc6097f09e43d7e9bd8e2f348b8bc1",
+      "reference_completion": "dbad61a3ca89755c4c3aa2ef0825155cb8f8c3ef",
+      "prompt": "Remove the runtime SQLite requirement and store dashboard accounts in the QoR MySQL database.",
+      "acceptance_criteria": [
+        "Fresh v7 schema and v6 migration create a MySQL users table",
+        "Bootstrap, registration, login, password changes and administrator account management use MySQL and preserve their existing behavior",
+        "Runtime does not import sqlite3 and works with the configured importer account",
+        "Unit and real HTTP/browser E2E tests cover account operations and failure paths",
+        "Full ./init.sh gate passes and deployment documentation is updated"
+      ],
+      "verification_candidates": [
+        "tests/e2e/feature_coverage.json",
+        "tests/e2e/test_qor_auth_service.py",
+        "tests/e2e/test_qor_flask_service.py",
+        "tests/e2e/test_qor_mysql_service.py",
+        "tests/support/qor_auth_mysql.py",
+        "tests/unit/test_qor_auth.py",
+        "tests/unit/test_qor_deploy.py",
+        "tests/unit/test_qor_mysql.py"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-105",
+        "implementation_commits": [],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-107",
+      "source_feature": "feat-107",
+      "title": "QoR viewer access and regression Session display interval",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "0dc7aa4ca4d9924a1258a0352ff6c5983e6a6cd2",
+      "reference_completion": "2cefc9352b1cf712af5be13698fae7eb317a0a65",
+      "prompt": "Remove anonymous demo role controls, make Configuration available only to signed-in users, and persist a per-Regression scan and display interval based on pvflow_state.json session.started_at.",
+      "acceptance_criteria": [
+        "Anonymous users can view Overview and QoR Detail, but cannot see Demo view or Configuration navigation and cannot open Configuration through page controls. Signed-in users see Configuration according to their real role.",
+        "Each Regression Config accepts optional start and end date-times; invalid values and reversed bounds fail validation, and settings persist across reloads.",
+        "The watcher reads pvflow_state.json session.started_at before importing and skips out-of-range snapshots, including default Ref; changing bounds causes unchanged files to be reconsidered. Existing stored sessions outside the bounds are also hidden from the dashboard catalog without deletion; manual imports remain available.",
+        "Unit tests cover date validation, inclusive boundaries and watcher skipping; real browser E2E covers anonymous navigation, setting a Regression interval, and visible Session selection; full ./init.sh passes and documentation is updated."
+      ],
+      "verification_candidates": [
+        "tests/e2e/feature_coverage.json",
+        "tests/e2e/qor_mysql_browser.cjs",
+        "tests/e2e/qor_ui_followup_browser.cjs",
+        "tests/e2e/test_qor_flask_service.py",
+        "tests/unit/test_qor_deploy.py",
+        "tests/unit/test_qor_mysql.py"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-107",
+        "implementation_commits": [
+          "4c02286 docs: add generated per-subproject feature, progress and handoff views"
+        ],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-109",
+      "source_feature": "feat-109",
+      "title": "QoR Detail 筛选 Apply 按钮、Ref (default) 标记与指标下拉搜索框",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "48a0a47aa2a436af4cdf18cc3f38c50e67e71dc4",
+      "reference_completion": "d70e6cb8b91eb659e5273e0a5343b37bf9dff587",
+      "prompt": "三项 QoR 看板体验增强（2026-12-15 用户请求）：① QoR Detail Filters 面板新增 Apply 按钮——增删条件行、改字段/操作符/值/多选、切换 Relation 均只改动草稿，点击 Apply 后才重绘矩阵（Clear all 仍立即生效，同时清空草稿与已应用快照）；② QoR Detail 报告配置的 reference version 下拉与 Overview 一致地给已配置默认 Ref Session 的选项追加 \" (default)\" 后缀；③ Configuration → Dashboard Diff Metrics 的指标候选下拉顶部增加搜索框，按指标键或 stage 标签不区分大小写过滤候选行。",
+      "acceptance_criteria": [
+        "Filters 面板新增 Apply 按钮：增删条件行、字段、操作符、值（含多选）、Relation 全部只改草稿，矩阵与行级 QoR metric 筛选在点击 Apply 前保持已应用状态；草稿与已应用一致时按钮置灰，有差异时高亮；点击 Apply 后重绘矩阵并回到置灰。",
+        "Clear all 立即生效：同时清空草稿与已应用快照并立即重绘矩阵，不等待 Apply。",
+        "切 test/ref、切 Regression 类型或数据重载触发的重绘不把未 Apply 的草稿带进矩阵；未 Apply 的草稿在数据重载后保留在条件行中。",
+        "reference version 下拉中，当前 Regression 类型已配置默认 Ref 且对应 Session 在候选中时选项文案为 label + ' (default)'，选项 value 仍为索引，自动选中逻辑不变；Test version 下拉、manual 类型、未配置或默认 Ref 不在候选时不标记；标记不进入 CSV 导出、比较摘要或趋势参照。",
+        "Dashboard Diff Metrics 的指标下拉顶部有搜索框：按指标键或 stage 标签不区分大小写子串匹配，只隐藏不匹配的候选行且不整页重绘（焦点保持），无匹配时显示空态提示，下拉关闭后清空搜索；勾选状态与 'Metrics · N selected' 计数不受搜索影响，过滤出的行仍可勾选和切换方向。",
+        "Filters 面板的值多选下拉（Case/Tech/Group/Tag/QoR metric 的 Values (multi-select)）同样有搜索框：按候选值文本不区分大小写子串过滤，搜索框固定在滚动区外，无匹配时显示 `No values match \"…\"` 空态，picker 关闭后清空搜索；勾选状态与 'selected: N' 计数不受影响；Field/Operator 原生 select 不加搜索。",
+        "偏离冻结设计的差异按用户 2026-12-15 批准记录在 doc/qor_dashborad/dashboard-design-2026-12-13.md 决策条目中；冻结设计页 HTML 及其 SHA-256 不变，tests/static/test_qor_design_parity.py 继续通过。",
+        "新增/修改函数（含内嵌脚本 JS 函数）有函数级测试覆盖正常、边界和错误路径；真实浏览器 E2E 覆盖 Apply 前后矩阵变化、按钮状态、Clear all、ref 标记出现/消失与 value 不变、搜索过滤/空态/清空；feature_coverage.json 登记用户功能映射；完整 ./init.sh 通过并同步 README。"
+      ],
+      "verification_candidates": [
+        "tests/README.md",
+        "tests/e2e/feature_coverage.json",
+        "tests/e2e/qor_mysql_browser.cjs",
+        "tests/e2e/qor_ui_followup_browser.cjs",
+        "tests/e2e/qor_watch_browser.cjs",
+        "tests/unit/qor_detail_filter_apply.cjs",
+        "tests/unit/qor_metrics_search.cjs",
+        "tests/unit/qor_ref_default_marker.cjs"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-109",
+        "implementation_commits": [
+          "14acc4e qor(dashboard): dedicated case-path Copy buttons in Case diff List and QoR Detail (feat-110)",
+          "9fcbd8f qor(dashboard): value multi-select search in QoR Detail Filters (feat-109 follow-up)",
+          "8519cb8 docs: refresh session handoff for feat-109",
+          "d70e6cb qor(dashboard): Apply-gated detail filters, detail ref (default) marker, metrics dropdown search (feat-109)"
+        ],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-119",
+      "source_feature": "feat-119",
+      "title": "Case diff List 列头筛选下拉完整显示且不随滚动漂移",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "85905c2fbb26bccbf71eeace5bb7bf2c0a69b823",
+      "reference_completion": "f6260fe6c3982d27ce57522fcac95409b4e20f16",
+      "prompt": "用户报告（2026-12-17，附截图）：Case diff List 列头的 Excel 式筛选下拉面板显示不完整（底部 Apply 按钮被裁剪），且页面/表格滚动时面板与触发它的列头分离漂移；要求下拉在任何情况下完整可见，并且不随滚轮移动（保持锚定列头或明确关闭）。",
+      "acceptance_criteria": [
+        "任一列头筛选下拉在任意视口尺寸与数据量下完整可见：搜索框、候选列表、Select all/Clear 与 Apply 均不被视口或面板自身 max-height 裁剪，内容超高时面板内部滚动。",
+        "下拉打开期间滚动页面或横向滚动表格时，菜单持续锚定触发列头（Excel 式跟随，2026-12-17 用户批准），触发列头滚出视口后自动收起，不得停留在原视口坐标与列头分离。",
+        "真实浏览器 E2E 覆盖打开下拉后滚动、窄视口与长候选值场景；函数级测试覆盖定位计算的正常与边界路径；完整 ./init.sh 通过并更新相关 README。"
+      ],
+      "verification_candidates": [
+        "tests/README.md",
+        "tests/e2e/feature_coverage.json",
+        "tests/e2e/qor_ui_followup_browser.cjs",
+        "tests/unit/qor_case_list_filters.cjs"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-119",
+        "implementation_commits": [
+          "f6260fe fix(qor): case filter menu tracks its header and stays inside its panel (feat-119)",
+          "30f1705 docs(qor): record feat-119 case filter dropdown display and scroll issues"
+        ],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-120",
+      "source_feature": "feat-120",
+      "title": "内网 HTTP 源点击 Case Copy 仍弹出复制浮窗",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "c3b03b2c4d4f92cd9995eddaa00c01a8827a9c7b",
+      "reference_completion": "9f59a03a9e31f571d57366f530b5f12526e23b2f",
+      "prompt": "用户报告（2026-12-17）：内网部署（http://IP:8766，非安全上下文）点击 Case diff List 的 Copy 按钮没有任何弹窗。根因为 navigator.clipboard 仅存在于安全上下文（HTTPS 或 localhost），主页面处理分支裸调用 navigator.clipboard.writeText 在同步阶段抛 TypeError，.catch 未挂载，成功与失败提示都不会出现。修复为与内嵌文档 copyCasePath 一致的防御写法：优先异步剪贴板，缺失/失败回退临时 textarea + document.execCommand(\"copy\")，无论结果如何都弹出确认浮窗。",
+      "acceptance_criteria": [
+        "非安全上下文（无 navigator.clipboard 的普通 HTTP 源）点击 Case diff List 的 Copy 按钮：回退 execCommand 复制成功弹 Copied absolute path，全部复制途径失败弹 Clipboard unavailable + 完整路径，点击永不静默失败。",
+        "复制按钮点击不再产生未捕获脚本错误；安全上下文（HTTPS/localhost）行为不变。",
+        "真实浏览器 E2E 在模拟无 clipboard 的上下文中断言浮窗与零脚本错误；函数级测试覆盖 copyCasePath 的正常、回退、失败路径；完整 ./init.sh 通过并更新 README。"
+      ],
+      "verification_candidates": [
+        "tests/README.md",
+        "tests/e2e/feature_coverage.json",
+        "tests/e2e/qor_ui_followup_browser.cjs",
+        "tests/unit/qor_case_copy_button.cjs"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-120",
+        "implementation_commits": [
+          "9f59a03 fix(qor): case copy toast on insecure intranet origins (feat-120)"
+        ],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-121",
+      "source_feature": "feat-121",
+      "title": "详情数值筛选带符号比较与 Item 候选修正",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "4d68d1172bcb08b5a4531a9e17eec746460c6378",
+      "reference_completion": "379ba200f5c373a2c09c53107374369de47f114e",
+      "prompt": "用户报告（2026-12-17，附截图）：Filters 的 Rel diff threshold (%) 使用 at most (≤) -5 时矩阵显示 No data matches，尽管可见行中有 rel diff -6.0000%；同时 Item 候选中各 Session 标签（test:xxx / ref:xxx）在真实数据详情页永远匹配不到任何行。根因：caseCheck 把 rel/abs 数值候选统一 Math.abs，负阈值永远无法命中、正阈值同时命中改善与恶化；版本标签候选只存在于隐藏的原值视图。",
+      "acceptance_criteria": [
+        "Rel diff threshold (%) 与 Abs diff threshold 按带符号的 diff/rel diff 比较：-6.0000% 命中 at most (≤) -5，不命中任何为正的阈值；正 rel diff 不被负阈值命中（2026-12-17 用户批准方案 B：两字段均带符号）。",
+        "真实数据详情页 Item 候选恰为 test/ref/diff/rel diff 四项（2026-12-17 用户批准：真实页不再提供永远为空的版本标签候选）；归档演示视图的比较对象标签候选保持不变。",
+        "真实浏览器 E2E 覆盖带符号阈值的命中与排除；新增全量矩阵测试逐一覆盖 12 个筛选字段的每个操作符与值组合（含 AND/OR），每个组合断言返回用例数与行级行内容正确；完整 ./init.sh 通过并更新 README。"
+      ],
+      "verification_candidates": [
+        "tests/README.md",
+        "tests/e2e/feature_coverage.json",
+        "tests/e2e/qor_detail_filter_matrix.cjs",
+        "tests/e2e/qor_ui_followup_browser.cjs",
+        "tests/e2e/test_qor_detail_filter_matrix.py",
+        "tests/unit/qor_detail_filter_apply.cjs",
+        "tests/unit/qor_detail_filter_fields.cjs"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-121",
+        "implementation_commits": [
+          "65ac32a feat(qor): detail matrix drops the stage dimension; merge config removed (feat-125)",
+          "8e6e1d7 feat(qor): math-symbol numeric operators; two choice operators (feat-124)",
+          "6fdc304 feat(qor): numeric filters follow the metric pick; failing cells blank (feat-122)",
+          "379ba20 fix(qor): detail numeric thresholds keep the sign; item candidates trimmed (feat-121)"
+        ],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-122",
+      "source_feature": "feat-122",
+      "title": "详情数值条件随指标条件联动求值且只显示满足阈值的单元格",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "379ba200f5c373a2c09c53107374369de47f114e",
+      "reference_completion": "6fdc3043fdc56c12ff16e06f1a99144569588403",
+      "prompt": "用户在体验 feat-121 修复时发现：[QoR metric has cpu] AND [Rel diff threshold (%) at least (≥) -3] 命中了 case_04，但显示的 cpu 行 rel diff 全是 -6.0000%（flow_total -3.4123%），无一满足 ≥ -3——命中的其实是该用例 error=0%、elapse=0%、route_warn=+3.57%、route_opt_cpu=+5.28% 等其他指标（数值条件按用例全部指标×stage 求值，metric 条件只收窄显示行）。用户批准方案 B：数值条件随 QoR metric 条件联动求值，且矩阵中不满足数值语义的单元格不显示原值。",
+      "acceptance_criteria": [
+        "Relation 内存在激活的 QoR metric 条件（has any of/has none of 且已选值）时，数值条件（Test value/Ref value/Rel diff threshold (%)/Abs diff threshold）只在被这些 metric 条件选中的指标行（与矩阵行级显示同一行集合）内求值；无激活 metric 条件时保持全指标求值。",
+        "存在激活数值条件时，矩阵中不满足数值语义（按 Relation AND/OR 对每个数值条件在单元格对应 Item 值上判定，带符号）的 metric×stage 单元格以缺失样式 '—' 呈现（不显示 test/ref/diff/rel diff 原值、无阈值高亮与好/坏配色）；满足的单元格保留既有展示、配色与检查器入口。",
+        "detailFilterMatches 的用例级缓存键包含 metric 条件，避免不同指标选择间的脏缓存；数值求值保持 feat-121 的带符号语义。",
+        "真实浏览器 E2E 与单元测试覆盖：联动命中/排除、单元格 '—' 过滤、无 metric 条件回退、AND/OR 关系、与 Item 行级过滤叠加；全量筛选矩阵测试更新并通过；完整 ./init.sh 通过并更新 README。"
+      ],
+      "verification_candidates": [
+        "tests/README.md",
+        "tests/e2e/feature_coverage.json",
+        "tests/e2e/qor_detail_filter_matrix.cjs",
+        "tests/e2e/qor_ui_followup_browser.cjs",
+        "tests/unit/qor_detail_filter_apply.cjs",
+        "tests/unit/qor_detail_filter_fields.cjs"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-122",
+        "implementation_commits": [
+          "317cc1b feat(qor): numeric filters hide failing metric groups; case survives on any passing group (feat-126)",
+          "65ac32a feat(qor): detail matrix drops the stage dimension; merge config removed (feat-125)",
+          "83a086c feat(qor): numeric thresholds follow the Stage pick too (feat-123)",
+          "6fdc304 feat(qor): numeric filters follow the metric pick; failing cells blank (feat-122)"
+        ],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-123",
+      "source_feature": "feat-123",
+      "title": "详情数值条件随 Stage 条件联动求值",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "ede895ea971e3ffa7321d3bcce2bad0a809eec8d",
+      "reference_completion": "83a086c7c909f01604b4fb11da9ed18ed44f062e",
+      "prompt": "用户在体验 feat-122 时追问能否筛出「place 的 cpu 指标 rel diff 大于 2% 的 case」。实测（8766 体验页 qor-demo 数据，10 cases）：全部用例 place 列 cpu rel 仅 -6.0000%/0.0000%，正确答案应为 0 cases；但 [QoR metric has cpu] AND [Rel diff > 2] 命中全部 10 cases（route_opt 列 cpu +5.28%/+12% 捎带），追加 [Stage has place] 仍 10 cases——feat-122 的数值联动只挂 metric 条件，Stage 条件仅做用例级存在判断、不收窄数值求值范围。用户批准 feat-123：Stage 条件纳入同一联动机制。",
+      "acceptance_criteria": [
+        "Relation 内存在已选值的 Stage 条件时，数值条件（Test value/Ref value/Rel diff threshold (%)/Abs diff threshold）只在被选 stage 列的单元格内求值：[Stage has place] AND [cpu] AND [rel > 2] 严格等于 place 列 cpu 的 rel > 2，route_opt/flow_total 格的满足值不得捎带命中。",
+        "flow_total 是 Flow 汇总行、不算 stage：Stage 条件激活（has any of/has none of 已选值）时 flow_total 格不参与数值求值；has none of 排除选中 stage 后仅剩 flow_total 时按无数值候选处理（is empty 成立、比较运算不命中）。",
+        "无激活 Stage 条件时数值求值范围不变（metric 联动照旧、无条件时全指标×stage）；detailFilterMatches 缓存键纳入 Stage 选择，切换 Stage 选择后重新求值不复用旧判定。",
+        "矩阵中不满足数值语义的单元格维持 feat-122 的缺失样式 — 呈现；真实浏览器 E2E 与单元测试覆盖 Stage 联动命中/排除、flow_total 排除、缓存键、AND/OR；全量筛选矩阵测试更新并通过；完整 ./init.sh 通过并更新 README。"
+      ],
+      "verification_candidates": [
+        "tests/README.md",
+        "tests/e2e/feature_coverage.json",
+        "tests/e2e/qor_detail_filter_matrix.cjs",
+        "tests/e2e/qor_ui_followup_browser.cjs",
+        "tests/unit/qor_detail_filter_apply.cjs",
+        "tests/unit/qor_detail_filter_fields.cjs"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-123",
+        "implementation_commits": [
+          "65ac32a feat(qor): detail matrix drops the stage dimension; merge config removed (feat-125)",
+          "83a086c feat(qor): numeric thresholds follow the Stage pick too (feat-123)"
+        ],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-124",
+      "source_feature": "feat-124",
+      "title": "筛选操作符精简：数值符号化、choice 仅含所选/不含所选",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "83a086c7c909f01604b4fb11da9ed18ed44f062e",
+      "reference_completion": "8e6e1d7bc877a939cf38bff716d85f2b8b7e4c15",
+      "prompt": "用户查看数值操作符下拉时提出：greater than 与 at least (≥) 看似重复，并进一步提议把操作符精简——数值条件用数学符号呈现，文本类条件只保留多选复选框所需的操作。经确认边界语义（> 与 ≥ 仅在压线值不同，如 rel diff 恰为 12.0000% 时 ≥ 命中 6 cases、> 为 0）后，用户批准：数值操作符以数学符号呈现（no value/has a value 无通用符号保留文字）；choice 操作符仅保留含所选（has any of）/不含所选（has none of）两档。",
+      "acceptance_criteria": [
+        "数值条件（Test value/Ref value/Rel diff threshold (%)/Abs diff threshold）的操作符下拉恰为数学符号 >、≥、<、≤、=、≠ 加 no value、has a value 两档文本项；操作符的 value 标识（gt/gte/lt/lte/equals/not_equals/is_empty/is_not_empty）与求值语义不变。",
+        "全部 choice 字段（Case/State/Host/Item/Group/Tag/QoR metric/Stage）的操作符下拉恰为 has any of（含所选）/has none of（不含所选）两档；choice 条件行始终渲染多选复选下拉，free-text 输入分支移除。",
+        "功能回归不变：数值边界语义（含 feat-121 带符号）、metric/stage 数值联动（feat-122/123）、行级 Item/Metric 过滤、AND/OR Relation 与 Apply 流程全部保持既有断言通过。",
+        "真实浏览器 E2E 与矩阵门禁更新并通过（矩阵移除使用已移除 choice 操作符的组合，数值组合全保留）；完整 ./init.sh 通过并更新 README。"
+      ],
+      "verification_candidates": [
+        "tests/README.md",
+        "tests/e2e/feature_coverage.json",
+        "tests/e2e/qor_detail_filter_matrix.cjs",
+        "tests/e2e/qor_ui_followup_browser.cjs",
+        "tests/e2e/test_qor_detail_filter_matrix.py",
+        "tests/unit/qor_detail_filter_fields.cjs"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-124",
+        "implementation_commits": [
+          "8e6e1d7 feat(qor): math-symbol numeric operators; two choice operators (feat-124)"
+        ],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-125",
+      "source_feature": "feat-125",
+      "title": "QoR Detail 矩阵去 stage 化：Metric 列直达原始键，取消 merge 配置",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "1a6a2330072ad104db199e774312aa24996dc196",
+      "reference_completion": "65ac32aaeb0c2727b20c0e1ed0716fdc538bbd79",
+      "prompt": "用户 2026-12-17 提出：QoR Detail 表格不再要 stage 维度、不区分 stage，把 pvflow_state 原始键名直接写在 Metric 列；同时取消配置页的 merge 表格配置功能。去掉 stage 列后每个原始键的 Test/Ref/Diff/Rel diff 四个数值的去处经用户确认：保留 Item 行并新增单一 Value 列（方案 B），因此 Item 字段筛选保留、Stage 字段随 stage 一并移除；merge 配置从配置页 UI、前端草稿、JSON 导入与后端 API/存储一并移除，旧配置文件中的 merge 字段读取时忽略。",
+      "acceptance_criteria": [
+        "QoR Detail 矩阵列恰为 Case | State | Host | Metric | Item | Value：表头单行，无 stage 列组与第二表头行，无 flow_total 跨列行；Metric 列显示 pvflow_state 原始键（metric_key），每个原始键展开 test/ref/diff/rel diff 四个 Item 行，值显示在单一 Value 列。",
+        "矩阵汇总行显示 N cases · M metrics（不再区分 stage metrics 与 flow_total metrics）；job 级键（inst_number/elapse/cpu/peak_mem_mib）与其他原始键同为普通行。",
+        "Filters 移除 Stage 字段（无候选无条件）；Item 字段保留（候选仍为 test/ref/diff/rel diff 四行）；QoR metric 字段候选与矩阵 Metric 列均为原始键。",
+        "数值条件语义保持 feat-121/122/124：带符号比较、QoR metric 联动收窄求值行、按 Relation 判定；数值门禁按每个键的 4 值单元组判定，未通过的键整组显示 —。",
+        "Metric Inspector 标题只显示原始键（不含 stage 后缀）；来源说明不再单列 Stage 行；页脚 CSV 导出（version_comparisons/object_values）去掉 stage 列且 metric 列为原始键。",
+        "配置页 Dashboard Diff Metrics 移除 Merge 开关与相关文案；Import JSON 拒绝 merge 字段（按未知字段报错）；保存 payload、后端 PUT 校验、存储文件与 GET 响应均不含 merge；读取含 merge 的旧配置文件时忽略该字段且不回退默认配置。",
+        "真实浏览器 E2E 与矩阵门禁更新并通过（矩阵组合随 Stage 字段移除，数值组合全保留）；完整 ./init.sh 通过；受影响 README、feature_list.json 与 progress.md 更新。"
+      ],
+      "verification_candidates": [
+        "tests/README.md",
+        "tests/e2e/feature_coverage.json",
+        "tests/e2e/qor_detail_filter_matrix.cjs",
+        "tests/e2e/qor_ui_followup_browser.cjs",
+        "tests/e2e/qor_watch_browser.cjs",
+        "tests/e2e/test_qor_detail_filter_matrix.py",
+        "tests/unit/qor_detail_filter_apply.cjs",
+        "tests/unit/qor_detail_filter_fields.cjs"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-125",
+        "implementation_commits": [
+          "317cc1b feat(qor): numeric filters hide failing metric groups; case survives on any passing group (feat-126)",
+          "d592a68 docs: record PR #48 for feat-125",
+          "65ac32a feat(qor): detail matrix drops the stage dimension; merge config removed (feat-125)"
+        ],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    },
+    {
+      "id": "e2pv-126",
+      "source_feature": "feat-126",
+      "title": "详情数值条件不满足的指标组整组隐藏且用例级按组存在性判定",
+      "category": "historical-replay",
+      "status": "draft",
+      "baseline_ref": "32087047d8dfee8cbe45805eeb631509f7cae014",
+      "reference_completion": "317cc1b52b64cbf4c83f4b27293d1644c31ae929",
+      "prompt": "用户反馈 feat-122 的行为不符合预期：配了数值条件后，不满足的指标组仍在矩阵中占 4 行、只是值画成 '—'，看起来像数据缺失。期望语义是真正的隐藏——(1) 组级：存在生效数值条件时，不满足数值语义（按 Relation AND/OR、带符号，feat-121/124 语义不变）的 (case, metric) 指标组连同其 test/ref/diff/rel diff 四行从矩阵整体移除；本就无数据的缺失组同样隐藏，仅当条件为 no value（is_empty）且在 Relation 下判定满足时保留并显示 '—'。(2) 用例级：存在任意一个满足条件的指标组则保留整个 case 维度（其余组仍隐藏），一个满足的组都没有则整个 case 隐藏。因此数值条件不再参与用例级 AND/OR 判定，只作用于行级门槛；QoR metric 条件的联动语义（feat-122）由管道先 metric 后 numeric 的过滤顺序自然保留。汇总 N cases · M metrics 按隐藏后实际可见行统计。",
+      "acceptance_criteria": [
+        "存在生效数值条件时，矩阵中每个 (case, metric) 组按其四值元组以 Relation AND/OR 判定（带符号、is_empty/is_not_empty 语义不变）；不满足的组整组（metric 名与 4 个 Item 行）不渲染，不再以 '—' 占位。",
+        "无存储数据的组（cell 缺失）在存在数值条件时同样隐藏，除非条件集在 Relation 下由 no value（is_empty）满足；此时该组保留并显示 '—'。无数值条件时缺失组行为与现状一致（显示 '—'）。",
+        "用例级：case 可见当且仅当通过非数值条件组合且至少有一个可见指标组；数值条件不再参与 caseCheck（移除用例级数值求值分支），'case 保留但整组全隐藏' 不再可能出现。",
+        "版本数值视图（rawValuesMode）不做数值组过滤；demo 归档视图共用渲染器行为一致；QoR metric 条件在管道中先于数值门槛生效（feat-122 联动保留）。",
+        "result-count 汇总按过滤后的可见行统计（N cases · M metrics 隐藏后自动一致）。",
+        "真实浏览器 E2E 与单元测试覆盖：组隐藏、缺失组隐藏、is_empty 保留、AND/OR、与 metric/Item 条件叠加、整 case 隐藏、汇总计数；全量筛选矩阵测试更新并通过；完整 ./init.sh 通过并更新 README/progress。"
+      ],
+      "verification_candidates": [
+        "tests/README.md",
+        "tests/e2e/qor_detail_filter_matrix.cjs",
+        "tests/e2e/qor_ui_followup_browser.cjs",
+        "tests/e2e/test_qor_detail_filter_matrix.py",
+        "tests/unit/qor_detail_filter_apply.cjs",
+        "tests/unit/qor_detail_filter_fields.cjs"
+      ],
+      "source_evidence": {
+        "feature_ledger": "feature_list.json#feat-126",
+        "implementation_commits": [
+          "317cc1b feat(qor): numeric filters hide failing metric groups; case survives on any passing group (feat-126)"
+        ],
+        "progress_files": [
+          "progress.md",
+          "src/qor_dashborad/progress.md"
+        ]
+      },
+      "review_required": [
+        "confirm historical replay baseline",
+        "confirm verifier behavior and data fixtures"
+      ]
+    }
+  ]
+}
