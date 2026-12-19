@@ -1,0 +1,46 @@
+{
+  "features": [
+    {
+      "id": "F001",
+      "name": "Project-level Skill and task-set configuration",
+      "status": "not-started",
+      "done_when": "Install flow prompts for a project task set, validates it, and stores versioned definitions under the Skill install directory.",
+      "evidence": "",
+      "description": "Install flow prompts for a project task set, validates it, and stores versioned definitions under the Skill install directory.",
+      "dependencies": []
+    },
+    {
+      "id": "F002",
+      "name": "Harbor task execution and telemetry",
+      "status": "not-started",
+      "done_when": "A TaskRun executes an agent and records traceable turns, model calls, tokens, cost, time, tool calls, retries, and rollbacks.",
+      "evidence": "",
+      "description": "A TaskRun executes an agent and records traceable turns, model calls, tokens, cost, time, tool calls, retries, and rollbacks.",
+      "dependencies": [
+        "F001"
+      ]
+    },
+    {
+      "id": "F003",
+      "name": "Independent quality verification",
+      "status": "not-started",
+      "done_when": "The task result is checked independently with hidden assets excluded from the agent workspace.",
+      "evidence": "",
+      "description": "The task result is checked independently with hidden assets excluded from the agent workspace.",
+      "dependencies": [
+        "F002"
+      ]
+    },
+    {
+      "id": "F004",
+      "name": "Scoring, baseline comparison, and diagnosis",
+      "status": "not-started",
+      "done_when": "The report shows measured metrics and score first, baseline comparison second, and evidence-backed diagnosis last.",
+      "evidence": "",
+      "description": "The report shows measured metrics and score first, baseline comparison second, and evidence-backed diagnosis last.",
+      "dependencies": [
+        "F003"
+      ]
+    }
+  ]
+}
